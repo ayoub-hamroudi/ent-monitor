@@ -10,7 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ent-monitor
+        # Correspond à ta structure : dossier parent / sous-dossier
+        working-directory: ent-monitor/ent-monitor
     steps:
       - name: Récupération du code
         uses: actions/checkout@v4
@@ -19,7 +20,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: 'pip'
+          cache: '' # Désactivé pour éviter les conflits de cache
         
       - name: Installation des dépendances
         run: |
@@ -37,6 +38,6 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          # Suppression des anciens fichiers compilés pour forcer la lecture de la nouvelle version
+          # Nettoyage des fichiers compilés pour forcer l'usage du nouveau code
           find . -name "*.pyc" -delete
           python main.py
