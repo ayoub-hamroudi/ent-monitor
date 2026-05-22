@@ -1,11 +1,11 @@
 import os
 import asyncio
 from dotenv import load_dotenv
-from scraper.ent_scraper import ENTScraper
+#from scraper.ent_scraper import ENTScraper
 from storage.database import FirebaseStorage
 from notifier.telegram import TelegramNotifier
 from utils.logger import get_logger
-
+from scraper.ent_scraper_v2 import ENTScraper
 # Charge les variables du fichier .env (utile pour le test en local)
 load_dotenv()
 logger = get_logger(__name__)
