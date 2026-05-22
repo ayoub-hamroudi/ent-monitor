@@ -18,15 +18,28 @@ class ENTScraper:
             
             try:
                 await page.goto(self.notes_url, timeout=60000)
-                if "login" in page.url or "auth" in page.url:
-                    await page.fill('#username', self.username)
+                
+                # On attend que la page de redirection (CAS) finisse de charger
+                await page.wait_for_load_state("networkidle", timeout=60000)
+                
+                # On vérifie physiquement si le champ "Identifiant" est à l'écran
+                username_field = page.locator('#username')
+                
+                if await username_field.count() > 0:
+                    logger.info("Page de connexion CAS détectée. Saisie des identifiants...")
+                    # Le mot de passe est correct, on s'assure juste que le robot le tape bien !
+                    await username_field.fill(self.username)
                     await page.fill('#password', self.password)
                     await page.press('#password', 'Enter')
+                    
+                    # On attend le retour vers l'ENT après la connexion
                     await page.wait_for_load_state("networkidle", timeout=60000)
+                else:
+                    logger.info("Pas de page de connexion détectée, on passe à la suite.")
                 
+                # On retourne sur la page des notes au cas où la redirection ne s'est pas faite
                 await page.goto(self.notes_url, timeout=60000)
                 
-                # NOUVEAU LOG POUR VÉRIFIER LE SÉLECTEUR
                 logger.info("Recherche du lien contenant 'Master'...")
                 master_link = page.locator('a:has-text("Master")').first
                 
