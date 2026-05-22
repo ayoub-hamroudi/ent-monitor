@@ -6,7 +6,6 @@ logger = get_logger(__name__)
 
 class ENTScraper:
     def __init__(self, username: str, password: str):
-        # .strip() nettoie les éventuels espaces ou sauts de ligne invisibles
         self.username = username.strip()
         self.password = password.strip()
         self.notes_url = "https://entv26.univh2c.ma/dossierPedago/notes"
@@ -19,11 +18,8 @@ class ENTScraper:
             
             try:
                 await page.goto(self.notes_url, timeout=60000)
-                
-                # On attend que la page de redirection (CAS) finisse de charger
                 await page.wait_for_load_state("networkidle", timeout=60000)
                 
-                # On vérifie physiquement si le champ "Identifiant" est à l'écran
                 username_field = page.locator('#username')
                 
                 if await username_field.count() > 0:
@@ -31,17 +27,18 @@ class ENTScraper:
                     await username_field.fill(self.username)
                     await page.fill('#password', self.password)
                     
-                    # CLIC EXPLICITE au lieu de la touche Entrée pour éviter le gel de Playwright
                     logger.info("Clic sur le bouton de connexion...")
                     bouton_connexion = page.locator('button[type="submit"], input[type="submit"], [name="submit"]').first
-                    await bouton_connexion.click()
                     
-                    # On attend le retour vers l'ENT après la connexion
-                    await page.wait_for_load_state("networkidle", timeout=60000)
+                    # L'ASTUCE EST ICI : On clique sans attendre la fin de la navigation
+                    await bouton_connexion.click(no_wait_after=True)
+                    
+                    # On force une pause de 8 secondes pour laisser la connexion s'établir
+                    await page.wait_for_timeout(8000)
                 else:
                     logger.info("Pas de page de connexion détectée, on passe à la suite.")
                 
-                # On retourne sur la page des notes au cas où la redirection ne s'est pas faite
+                # On force le retour direct vers tes notes
                 await page.goto(self.notes_url, timeout=60000)
                 
                 logger.info("Recherche du lien contenant 'Master'...")
@@ -51,14 +48,15 @@ class ENTScraper:
                 await master_link.scroll_into_view_if_needed()
                 await master_link.click(timeout=60000)
                 
-                await page.wait_for_load_state("networkidle", timeout=60000)
+                # Petite pause pour laisser le tableau des notes s'afficher
+                await page.wait_for_timeout(5000)
                 
                 html = await page.content()
                 return self._parse_html(html)
             
             except Exception as e:
                 logger.error(f"Erreur fatale détectée : {e}")
-                await page.screenshot(path="debug_error.png")
+                # on désactive la capture d'écran pour ne pas faire planter l'erreur elle-même
                 return {}
             finally:
                 await browser.close()
