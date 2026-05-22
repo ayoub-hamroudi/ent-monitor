@@ -13,6 +13,7 @@ class ENTScraper:
     async def get_current_notes(self) -> dict:
         logger.info("Démarrage du scraper avec navigation robuste...")
         async with async_playwright() as p:
+            # Lancement du navigateur (headless=True pour GitHub Actions)
             browser = await p.chromium.launch(headless=True)
             page = await browser.new_page()
             
@@ -23,19 +24,23 @@ class ENTScraper:
                     await page.fill('#username', self.username)
                     await page.fill('#password', self.password)
                     await page.press('#password', 'Enter')
+                    # Attendre que la page principale soit chargée après login
                     await page.wait_for_load_state("networkidle", timeout=60000)
                 
                 # 2. Navigation et Clic robuste
                 await page.goto(self.notes_url, timeout=60000)
                 
                 logger.info("Recherche et clic sur le lien Master...")
-                link = page.locator('a:has-text("Master CMBGD")').first
                 
-                # Forcer la visibilité avant le clic
-                await link.scroll_into_view_if_needed()
-                await link.click(timeout=60000)
+                # CORRECTION : Sélecteur plus flexible et attente explicite
+                master_link = page.locator('a:has-text("Master")').first
                 
-                # Attendre le chargement complet des notes
+                # On attend que l'élément soit présent dans le DOM pendant 60s
+                await master_link.wait_for(state="visible", timeout=60000)
+                await master_link.scroll_into_view_if_needed()
+                await master_link.click(timeout=60000)
+                
+                # Attendre le chargement complet des notes après le clic
                 await page.wait_for_load_state("networkidle", timeout=60000)
                 
                 html = await page.content()
@@ -43,6 +48,7 @@ class ENTScraper:
             
             except Exception as e:
                 logger.error(f"Erreur fatale : {e}")
+                # Screenshot pour débogage post-mortem
                 await page.screenshot(path="debug_final_fail.png")
                 return {}
             finally:
