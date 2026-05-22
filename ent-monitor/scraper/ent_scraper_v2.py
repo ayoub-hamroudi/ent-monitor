@@ -29,16 +29,12 @@ class ENTScraper:
                     
                     logger.info("Clic sur le bouton de connexion...")
                     bouton_connexion = page.locator('button[type="submit"], input[type="submit"], [name="submit"]').first
-                    
-                    # L'ASTUCE EST ICI : On clique sans attendre la fin de la navigation
                     await bouton_connexion.click(no_wait_after=True)
                     
-                    # On force une pause de 8 secondes pour laisser la connexion s'établir
                     await page.wait_for_timeout(8000)
                 else:
                     logger.info("Pas de page de connexion détectée, on passe à la suite.")
                 
-                # On force le retour direct vers tes notes
                 await page.goto(self.notes_url, timeout=60000)
                 
                 logger.info("Recherche du lien contenant 'Master'...")
@@ -48,15 +44,23 @@ class ENTScraper:
                 await master_link.scroll_into_view_if_needed()
                 await master_link.click(timeout=60000)
                 
-                # Petite pause pour laisser le tableau des notes s'afficher
                 await page.wait_for_timeout(5000)
                 
                 html = await page.content()
-                return self._parse_html(html)
+                notes_extraites = self._parse_html(html)
+                
+                # --- NOUVEAU CODE POUR AFFICHER LES NOTES ---
+                logger.info("======================================")
+                logger.info(f"🎓 {len(notes_extraites)} notes trouvées sur l'ENT :")
+                for matiere, note in notes_extraites.items():
+                    logger.info(f"   -> {matiere} : {note}")
+                logger.info("======================================")
+                # --------------------------------------------
+                
+                return notes_extraites
             
             except Exception as e:
                 logger.error(f"Erreur fatale détectée : {e}")
-                # on désactive la capture d'écran pour ne pas faire planter l'erreur elle-même
                 return {}
             finally:
                 await browser.close()
