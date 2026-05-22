@@ -1,15 +1,4 @@
-name: Monitor ENT Notes
-
-on:
-  schedule:
-    - cron: '*/5 * * * *' # Lance le script toutes les 5 minutes
-  workflow_dispatch:      # Ajoute un bouton pour lancer le script manuellement depuis GitHub
-
-jobs:
-  check-notes:
-    runs-on: ubuntu-latest
-    
-    steps:
+steps:
     - name: Récupération du code (Checkout)
       uses: actions/checkout@v4
       
@@ -24,12 +13,14 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         
+    - name: Installation des navigateurs Playwright  # <--- AJOUTE ÇA
+      run: playwright install chromium
+        
     - name: Exécution du script
       env:
-        # Ces variables devront être ajoutées dans les Settings du repo (Secrets)
         ENT_USERNAME: ${{ secrets.ENT_USERNAME }}
         ENT_PASSWORD: ${{ secrets.ENT_PASSWORD }}
         FIREBASE_DB_URL: ${{ secrets.FIREBASE_DB_URL }}
-        TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       run: python main.py
