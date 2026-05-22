@@ -8,6 +8,9 @@ on:
 jobs:
   check-notes:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ent-monitor
     steps:
       - name: Récupération du code
         uses: actions/checkout@v4
