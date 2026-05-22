@@ -6,8 +6,9 @@ logger = get_logger(__name__)
 
 class ENTScraper:
     def __init__(self, username: str, password: str):
-        self.username = username
-        self.password = password
+        # .strip() nettoie les éventuels espaces ou sauts de ligne invisibles
+        self.username = username.strip()
+        self.password = password.strip()
         self.notes_url = "https://entv26.univh2c.ma/dossierPedago/notes"
 
     async def get_current_notes(self) -> dict:
@@ -18,15 +19,31 @@ class ENTScraper:
             
             try:
                 await page.goto(self.notes_url, timeout=60000)
-                if "login" in page.url or "auth" in page.url:
-                    await page.fill('#username', self.username)
-                    await page.fill('#password', self.password)
-                    await page.press('#password', 'Enter')
-                    await page.wait_for_load_state("networkidle", timeout=60000)
                 
+                # On attend que la page de redirection (CAS) finisse de charger
+                await page.wait_for_load_state("networkidle", timeout=60000)
+                
+                # On vérifie physiquement si le champ "Identifiant" est à l'écran
+                username_field = page.locator('#username')
+                
+                if await username_field.count() > 0:
+                    logger.info("Page de connexion CAS détectée. Saisie des identifiants...")
+                    await username_field.fill(self.username)
+                    await page.fill('#password', self.password)
+                    
+                    # CLIC EXPLICITE au lieu de la touche Entrée pour éviter le gel de Playwright
+                    logger.info("Clic sur le bouton de connexion...")
+                    bouton_connexion = page.locator('button[type="submit"], input[type="submit"], [name="submit"]').first
+                    await bouton_connexion.click()
+                    
+                    # On attend le retour vers l'ENT après la connexion
+                    await page.wait_for_load_state("networkidle", timeout=60000)
+                else:
+                    logger.info("Pas de page de connexion détectée, on passe à la suite.")
+                
+                # On retourne sur la page des notes au cas où la redirection ne s'est pas faite
                 await page.goto(self.notes_url, timeout=60000)
                 
-                # NOUVEAU LOG POUR VÉRIFIER LE SÉLECTEUR
                 logger.info("Recherche du lien contenant 'Master'...")
                 master_link = page.locator('a:has-text("Master")').first
                 
