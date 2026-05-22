@@ -1,0 +1,261 @@
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Notes</title>
+    
+
+
+<link rel="shortcut icon" href="/dossierPedago/resources/favicon192.png" type="image/x-icon">
+<link rel="icon" href="/dossierPedago/resources/favicon192.png" type="image/x-icon">
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+    
+    
+    
+    
+    <!--<link type="text/css" rel="stylesheet" href="resources/css_ent/esup.css"/>-->
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <style>
+        .uportal-channel-table-header2 {
+            background-color: #f5f5f5;
+            font-weight: bold;
+        }
+        
+        .uportal-channel-subtitle {
+            font-weight: bold;
+        }
+
+        .uportal-channel-table-header {
+            background-color: #f5f5f5;
+            font-weight: bold;
+        }
+
+        /* Custom table styling */
+        .data-table {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .data-table th {
+            background-color: #337ab7;
+            color: white;
+        }
+
+        .highlight {
+            background-color: #dff0d8; /* Light green background */
+        }
+        .navbar-right {
+
+            float: right !important;
+
+            margin-right: 0;
+
+        }
+        .dweb-background-highlight{
+            background-color: #12A83D ;    
+        }
+        
+        /* Hover effects for table rows */
+        .table-hover > tbody > tr:hover {
+            background-color: #f5f5f5;
+            cursor: pointer;
+        }
+        
+        /* Specific row type hover colors */
+        .dwebetape:hover { background-color: #e7f4ff !important; }
+        .dwebsemestre:hover { background-color: #e8f8f5 !important; }
+        .dwebmodule:hover { background-color: #fff3e0 !important; }
+        .dwebelement:hover { background-color: #f5f5f5 !important; }
+        .dwebsouselement:hover { background-color: #1BF6FF !important; }
+        
+        /* Default background colors for row types */
+        .dwebetape { background-color: #f8f9fa; }
+        .dwebsemestre { background-color: #e8f5e9; }
+        .dwebmodule { background-color: #fff8e1; }
+        .dwebelement { background-color: white; }
+        .dwebsouselement { background-color: yellowgreen; }
+
+    </style>
+    
+  
+      
+
+</head>
+
+<body>
+
+
+    
+
+    <div class="container">
+
+
+        <nav class="navbar navbar-default">
+<div class="container-fluid">
+<div class="navbar-header">
+<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar-collapse"><span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button><a class="navbar-brand" href="default"><i class="fa fa-home"></i> Accueil
+                    </a>
+</div>
+<div class="collapse navbar-collapse" id="navbar-collapse">
+<ul class="nav navbar-nav">
+<li>
+<a href="etatcivil"><i class="fa fa-id-card"></i> Etat-civil</a>
+</li>
+<li>
+<a href="adresses"><i class="fa fa-address-book"></i> Adresses</a>
+</li>
+<li>
+<a href="inscriptions"><i class="fa fa-pencil-square-o"></i> Inscriptions</a>
+</li>
+<li>
+<a href="calendrier"><i class="fa fa-calendar"></i> Calendrier des examens</a>
+</li>
+<li>
+<a href="notes"><i class="fa fa-graduation-cap"></i> Notes et r&eacute;sultats</a>
+</li>
+</ul>
+<form action="appLogout" method="POST">
+<p class="navbar-text navbar-right">
+<button class="btn btn-danger" type="submit">D&eacute;connexion</button>
+</p>
+</form>
+</div>
+</div>
+</nav><hr size="1"><div class="panel panel-default">
+<div class="panel-heading clearfix">
+<span class="uportal-channel-table-header2">R&eacute;sultats</span>
+</div>
+<script language="javascript"> 
+        function _affIdent() {
+            document.getElementById('_genEtudiant').style.display='';
+            document.getElementById('_masquerIdent').style.display='';
+            document.getElementById('_afficherIdent').style.display='none'; 
+        } 
+        function _masqueIdent() {
+            document.getElementById('_genEtudiant').style.display='none';
+            document.getElementById('_masquerIdent').style.display='none';
+            document.getElementById('_afficherIdent').style.display=''; 
+        } 
+        </script>
+<div class="panel-body">
+<a href="#" id="_afficherIdent" onclick="javascript:_affIdent()"> Afficher mon identit&eacute; </a><a href="#" id="_masquerIdent" onclick="javascript:_masqueIdent()" style="display:none;"> Masquer mon identit&eacute; </a>
+</div>
+</div><div class="panel panel-default" id="_genEtudiant" style="display:none;">
+<div class="panel-heading uportal-background-semidark">
+<h4 class="uportal-channel-strong">ETUDIANT</h4>
+</div>
+<div class="panel-body">
+<table class="table">
+<tr>
+<td>Code Apogee</td><td class="text-left"><strong>22517936</strong></td>
+</tr>
+<tr>
+<td>CNE/Massar</td><td class="text-left"><strong>R130027894</strong></td>
+</tr>
+<tr>
+<td>Num&eacute;ro</td><td class="text-left"><strong></strong></td>
+</tr>
+<tr>
+<td>Nom</td><td class="text-left"><strong>HAMROUDIAYOUB</strong></td>
+</tr>
+</table>
+</div>
+</div><div class="panel panel-default">
+<div class="panel-heading uportal-channel-table-header2">DIPLOMES</div>
+<table class="table">
+<tr>
+<th>Ann&eacute;e
+                    </th><th>Code / Vers.
+                    </th><th>Dipl&ocirc;me 
+                    </th><th>Session 
+                    </th><th>Note
+                    </th><th>R&eacute;sultat 
+                    </th>
+</tr>
+<tr onMouseOver="javascript:this.className='dweb-background-highlight'" onMouseOut="javascript:this.className='uportal-background-content'">
+<td>2023/2024</td><td>CFSMI/401</td><td>Licence Fondamentales SMI</td><td colspan="3"></td>
+</tr>
+<tr onMouseOver="javascript:this.className='dweb-background-highlight'" onMouseOut="javascript:this.className='uportal-background-content'">
+<td>2022/2023</td><td>CFSMI/40</td><td>Licence Fondamentales SMI</td><td colspan="3"></td>
+</tr>
+</table>
+</div><div class="panel panel-default">
+<div class="panel-heading uportal-channel-table-header2">ETAPES</div>
+<form name="_params" action="notes" method="post">
+<input type="hidden" name="action" value="detailNotes"><input type="hidden" name="code"><input type="hidden" name="codeAnnu">
+</form>
+<table class="table">
+<tr>
+<th>Ann&eacute;e 
+                    </th><th>Code / Vers. 
+                    </th><th>Etape 
+                    </th><th>Session 
+                    </th><th>Note 
+                    </th><th>R&eacute;sultat 
+                    </th>
+</tr>
+<tr onMouseOver="javascript:this.className='dweb-background-highlight'" onMouseOut="javascript:this.className='uportal-background-content'">
+<td>2025/2026</td><td>
+<table>
+<tr>
+<td valign="absmiddle"><a href="#" onclick="javascript:document._params.code.value='CMBDE1/25';document._params.codeAnnu.value='2025';document._params.submit()"></a></td><td><a href="#" onclick="javascript:document._params.code.value='CMBDE1/25';document._params.codeAnnu.value='2025';document._params.submit()">CMBDE1/25</a></td>
+</tr>
+</table>
+</td><td><a href="#" onclick="javascript:document._params.code.value='CMBDE1/25';document._params.codeAnnu.value='2025';document._params.submit()">1&egrave;re ann&eacute;e Master CMBGD</a></td><td colspan="3"></td>
+</tr>
+<tr onMouseOver="javascript:this.className='dweb-background-highlight'" onMouseOut="javascript:this.className='uportal-background-content'">
+<td>2023/2024</td><td>
+<table>
+<tr>
+<td valign="absmiddle"><a href="#" onclick="javascript:document._params.code.value='CFMIB3/401';document._params.codeAnnu.value='2023';document._params.submit()"></a></td><td><a href="#" onclick="javascript:document._params.code.value='CFMIB3/401';document._params.codeAnnu.value='2023';document._params.submit()">CFMIB3/401</a></td>
+</tr>
+</table>
+</td><td><a href="#" onclick="javascript:document._params.code.value='CFMIB3/401';document._params.codeAnnu.value='2023';document._params.submit()">3&egrave;me Ann&eacute;e SMI, Base de Donn&eacute;e</a></td><td colspan="3"></td>
+</tr>
+<tr onMouseOver="javascript:this.className='dweb-background-highlight'" onMouseOut="javascript:this.className='uportal-background-content'">
+<td>2022/2023</td><td>
+<table>
+<tr>
+<td valign="absmiddle"><a href="#" onclick="javascript:document._params.code.value='CFMIT2/40';document._params.codeAnnu.value='2022';document._params.submit()"></a></td><td><a href="#" onclick="javascript:document._params.code.value='CFMIT2/40';document._params.codeAnnu.value='2022';document._params.submit()">CFMIT2/40</a></td>
+</tr>
+</table>
+</td><td><a href="#" onclick="javascript:document._params.code.value='CFMIT2/40';document._params.codeAnnu.value='2022';document._params.submit()">2 &egrave;me Ann&eacute;e SMI</a></td><td colspan="3"></td>
+</tr>
+</table>
+</div><div class="panel panel-default">
+<div class="panel-heading uportal-background-semidark">
+<h4 class="uportal-channel-strong">QUESTIONS</h4>
+</div>
+<div class="panel-body">
+<p>
+<i>Signification des codes r&eacute;sultats :</i>
+</p>
+<table class="table"></table>
+</div>
+</div>
+
+
+    </div>
+
+</body>
+
+</html>

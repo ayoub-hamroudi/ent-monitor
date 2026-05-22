@@ -1,0 +1,5 @@
+2026/05/22-19:07:27.340 96b0 Creating DB C:\Users\ayoub\ent-monitor\profil_navigateur\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/05/22-19:07:27.388 96b0 Reusing MANIFEST C:\Users\ayoub\ent-monitor\profil_navigateur\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/05/22-19:07:27.646 9d30 Level-0 table #5: started
+2026/05/22-19:07:27.649 9d30 Level-0 table #5: 682457 bytes OK
+2026/05/22-19:07:27.650 9d30 Delete type=0 #3
