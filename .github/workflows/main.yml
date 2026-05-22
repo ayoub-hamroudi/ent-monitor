@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        # Correspond à ta structure : dossier parent / sous-dossier
-        working-directory: ent-monitor/ent-monitor
+        # On travaille à la racine pour éviter les erreurs de chemin complexes
+        working-directory: .
     steps:
       - name: Récupération du code
         uses: actions/checkout@v4
@@ -20,12 +20,12 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-          cache: '' # Désactivé pour éviter les conflits de cache
+          cache: '' # Désactivé pour garantir une installation propre
         
       - name: Installation des dépendances
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          pip install -r ent-monitor/requirements.txt
         
       - name: Installation Playwright
         run: playwright install chromium
@@ -38,6 +38,15 @@ jobs:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
-          # Nettoyage des fichiers compilés pour forcer l'usage du nouveau code
+          # Suppression des anciens fichiers .pyc pour éviter les conflits
           find . -name "*.pyc" -delete
-          python main.py
+          # Exécution du script en ciblant le bon dossier
+          python ent-monitor/main.py
+
+      - name: Sauvegarder l'image d'erreur
+        # Cette condition force GitHub à sauvegarder l'image même si le script échoue
+        if: always() 
+        uses: actions/upload-artifact@v4
+        with:
+          name: debug-screenshot
+          path: debug_error.png
