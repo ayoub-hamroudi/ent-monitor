@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ent-monitor  # <--- C'est ici que tu lui dis de travailler dans le dossier
+        working-directory: ent-monitor
     steps:
       - name: Récupération du code
         uses: actions/checkout@v4
@@ -36,5 +36,4 @@ jobs:
           FIREBASE_DB_URL: ${{ secrets.FIREBASE_DB_URL }}
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python main.py
         run: python main.py
