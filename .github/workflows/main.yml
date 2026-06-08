@@ -35,7 +35,7 @@ jobs:
           ENT_USERNAME: ${{ secrets.ENT_USERNAME }}
           ENT_PASSWORD: ${{ secrets.ENT_PASSWORD }}
           FIREBASE_DB_URL: ${{ secrets.FIREBASE_DB_URL }}
-          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }} # LA CORRECTION EST ICI
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           # Suppression des anciens fichiers .pyc pour éviter les conflits
